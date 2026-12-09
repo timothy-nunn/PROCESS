@@ -88,9 +88,6 @@ jobs:
 
   run-tracking-inputs:
     runs-on: ubuntu-latest
-    # run PROCESS on the regression test input files and archive output MFILEs
-    # only runs upon merge to main
-    if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Setup python and hatch
