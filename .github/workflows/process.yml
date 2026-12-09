@@ -78,6 +78,12 @@ jobs:
           python-version: ${{ env.python-version }}
       - name: Run regression tests
         run: hatch run test.py${{ env.python-version }}:tests-regression --reg-tolerance=${{ matrix.tolerance }}
+      - name: TEST create environment file
+        run: hatch run test.py${{ env.python-version }}:pip freeze > test-requirements.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          path: test-requirements.txt
+          archive: false
 
   run-tracking-inputs:
     runs-on: ubuntu-latest
@@ -92,6 +98,8 @@ jobs:
           python-version: ${{ env.python-version }}
       - name: Run regression input files
         run: hatch run track:create-tracking-inputs
+      - name: TEST create environment file
+        run: hatch run test:pip freeze > track-requirements.txt
       - name: Move other files
         run: mv tests/regression/input_files/*.json tracking/
       - name: Archive tracked MFILEs
@@ -104,6 +112,10 @@ jobs:
         with:
           name: sig-tfs
           path: tracking/*.json
+      - uses: actions/upload-artifact@v7
+        with:
+          path: track-requirements.txt
+          archive: false
 
   pre-commit-quality-check:
     runs-on: ubuntu-latest
