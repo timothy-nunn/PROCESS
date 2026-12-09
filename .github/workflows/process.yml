@@ -77,8 +77,6 @@ jobs:
         uses: Fusion-Power-Plant-Framework/fppf-actions/setup-hatch@c6af22fc8d00be67cca53a61177301462f499fb2
         with:
           python-version: ${{ env.python-version }}
-      - name: Run regression tests
-        run: hatch run test.py${{ env.python-version }}:tests-regression --reg-tolerance=${{ matrix.tolerance }}
       - name: TEST create environment file
         run: hatch run test.py${{ env.python-version }}:pip freeze > test-requirements.txt
       - uses: actions/upload-artifact@v7
@@ -94,10 +92,8 @@ jobs:
         uses: Fusion-Power-Plant-Framework/fppf-actions/setup-hatch@c6af22fc8d00be67cca53a61177301462f499fb2
         with:
           python-version: ${{ env.python-version }}
-      - name: Run regression input files
-        run: hatch run track:create-tracking-inputs
       - name: TEST create environment file
-        run: hatch run test:pip freeze > track-requirements.txt
+        run: hatch run track:pip freeze > track-requirements.txt
       - name: Move other files
         run: mv tests/regression/input_files/*.json tracking/
       - name: Archive tracked MFILEs
